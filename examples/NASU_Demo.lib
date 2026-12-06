@@ -1,0 +1,12 @@
+* NASU Demo device models
+
+.model nasu_demo_npn NPN(Is=6.7f Bf=300 Vaf=74 Rc=1.0 Cjc=3.6p Cje=4.5p Tf=3n)
+.model nasu_demo_pnp PNP(Is=1.4f Bf=180 Vaf=19 Rc=1.0 Cjc=4.3p Cje=5.9p Tf=3n)
+
+.model nasu_cmos130_n NMOS (LEVEL=1 VTO=0.45 KP=120u GAMMA=0.4 PHI=0.7 LAMBDA=0.05 W=1U L=0.13U)
+.model nasu_cmos130_p PMOS (LEVEL=1 VTO=-0.45 KP=50u GAMMA=0.4 PHI=0.7 LAMBDA=0.05 W=2U L=0.13U)
+
+.model nasu_demo_d   D(Is=2.5n N=1.8 Rs=0.57 Cjo=4.0p)
+.model nasu_demo_schottky D(Is=10n Rs=10 N=1.08 Cjo=0.5p Vj=0.35 M=0.5 Eg=0.69 Xti=2)
+.model nasu_demo_varactor D(Is=10f Rs=1.5 Cjo=150p Vj=0.7 M=0.5 Bv=30 Ibv=10u)
+

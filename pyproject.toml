@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# Distribution name; the importable Python package is `nasu`.
+name = "nasu-proj"
+version = "0.1.0"
+description = "Netlist Automation for Schematics-agnostic Unification - Programmable analog circuit design framework in Python"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Hideki Shirasu", email = "231664056+HidekiShirasu@users.noreply.github.com" }
+]
+keywords = ["spice", "ngspice", "ltspice", "netlist", "analog", "eda", "circuit-design"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+    "Operating System :: OS Independent",
+]
+# Zero external runtime dependencies; core functionality uses the Python standard library only.
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/HidekiShirasu/nasu-proj"
+Repository = "https://github.com/HidekiShirasu/nasu-proj"
+Issues = "https://github.com/HidekiShirasu/nasu-proj/issues"
+
+[project.optional-dependencies]
+# Optional dependencies for waveform visualization and numerical post-processing:
+#   pip install -e ".[plot]"
+plot = [
+    "matplotlib>=3.7.0",
+    "numpy>=1.24.0",
+]
+# Optional dependencies for building Sphinx documentation:
+#   pip install -e ".[docs]"
+docs = [
+    "Sphinx>=7.0.0",
+    "sphinx-rtd-theme>=1.3.0",
+]
+
+[project.scripts]
+# CLI entry point for simulator environment diagnostics (equivalent to `python -m nasu.doctor`)
+nasu-doctor = "nasu.doctor:main"
+
+# Restrict package discovery in flat-layout to `nasu*` so local directories
+# such as `circuits/`, `docs/`, and `tests/` are excluded from distribution builds.
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nasu*"]
+exclude = ["circuits*", "docs*", "tests*"]

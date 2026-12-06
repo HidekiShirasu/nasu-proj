@@ -1,0 +1,2 @@
+# NASU has no required third-party runtime dependencies.
+# Optional dependencies are defined in pyproject.toml; see SETUP.md.
