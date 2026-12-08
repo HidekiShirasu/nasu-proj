@@ -1,7 +1,7 @@
 """tb_latchsr.py: Testbench for the latch with asynchronous set and reset.
 """
 from nasu.core import Block, Node, Pin
-from nasu.ngspice import C, M, Ngspice, VSRC
+from nasu.ltspice import C, M, LTspice, VSRC
 
 class Nor2(Block):
     """Two-input CMOS NOR gate."""
@@ -75,7 +75,7 @@ class LatchSR(Block):
 
 
 
-class TbLatchSR(Ngspice):
+class TbLatchSR(LTspice):
     """Transient testbench for the NOR SR latch."""
 
     name = "tb_latchsr"

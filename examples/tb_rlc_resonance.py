@@ -1,4 +1,4 @@
-"""Compare three series RLC resonances.
+"""tb_rlc_resonance.py: Compare three series RLC resonances.
 
 OUT1: 5.03 kHz, Q = 31.6; OUT2: 15.9 kHz, Q = 10; OUT3: 1.59 kHz, Q = 2.
 Run from the desired output directory and plot V(OUT1), V(OUT2), and V(OUT3).

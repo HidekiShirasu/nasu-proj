@@ -1,4 +1,4 @@
-"""Compare three second-order Sallen-Key low-pass filters.
+"""tb_active_lpf.py: Compare three second-order Sallen-Key low-pass filters.
 
 The ideal voltage-controlled voltage source (E device) sets the passband gain.
 For equal R and C values, f0 = 1 / (2*pi*R*C) and Q = 1 / (3 - gain).
