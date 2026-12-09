@@ -111,8 +111,6 @@ ZIP 版の展開やカスタムフォルダへのインストールにより `na
 3. OS の `PATH`
 4. OS 標準インストールパス
 
-従来の `NGSPICE_COMMAND` / `LTSPICE_COMMAND` は使用されません。対応する `NASU_*_CMD` に設定を移行してください。
-
 #### Windows (PowerShell) の設定例
 仮想環境の `.venv\Scripts\Activate.ps1` の末尾に追記しておくと、仮想環境を有効化するたびに自動設定されます。
 
@@ -213,4 +211,3 @@ python test_rc_lpf.py
   * **A.** ZIP 展開版などの Windows 用 ngspice では、初期化ファイル（`spinit`）の場所を見失うことがあります。展開先フォルダ内の `share\ngspice` ディレクトリを環境変数 `NGSPICE_PATH` に設定してください（4章の方法 A を参照）。
 * **Q. `SimulatorConfigError` が発生する**
   * **A.** 明示指定または環境変数（`NASU_*_CMD` / `*_COMMAND`）に指定されたパスが存在しないか、実行権限がありません。`nasu` は不正な設定を検知した際、別のインストール先へ勝手にフォールバックせずエラーとして通知します。環境変数のタイポや古いパスが残っていないか確認してください。
-

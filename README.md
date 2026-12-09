@@ -2,7 +2,7 @@
 
 **A programmable analog circuit design framework in Python, liberated from graphical schematic tools.**
 
-NASU leverages Python's object-oriented capabilities to replace conventional visual schematic entry with clean, reusable, and maintainable code. It automates the generation of SPICE netlists for `ngspice` and `LTspice`, as well as `KiCad` netlists for PCB layout, and provides automated simulator discovery, OS abstraction, and isolated simulation execution (`v0.1.0+`).
+`NASU` leverages Python's object-oriented capabilities to replace conventional visual schematic entry with clean, reusable, and maintainable code. It automates the generation of SPICE netlists for `ngspice` and `LTspice`, as well as `KiCad` netlists for PCB layout. It also automatically detects installed simulators and handles OS-specific differences when running simulations (`v0.1.0+`).
 
 ---
 
@@ -30,9 +30,8 @@ NASU leverages Python's object-oriented capabilities to replace conventional vis
 3. **Backend-Agnostic Output (Multi-Backend)**
    * A single Python script can generate netlists for `ngspice`, `LTspice`, or `KiCad`.
 
-4. **Automated Simulator Discovery & Isolated Execution**
+4. **Automated Simulator Discovery**
    * Automatically detects `ngspice` and `LTspice` across Windows, macOS, and Linux (including Wine for LTspice on Linux), with support for explicit environment overrides (`NASU_NGSPICE_CMD`, `NASU_LTSPICE_CMD`) and per-call `executable` arguments.
-   * Runs simulations in isolated working directories with return-code validation and structured output/raw/log path tracking.
    * Includes the `nasu.doctor` diagnostic module (`python -m nasu.doctor`) to verify simulator availability and paths.
 
 ---
@@ -79,7 +78,8 @@ nasu-proj/
 ├── requirements.txt         # Notes that there are no required third-party runtime dependencies
 ├── .gitignore               # Excludes generated files, caches, virtual environments, and local settings
 ├── SETUP.md                 # Setup and installation guide
-└── README.md                # Project documentation
+├── README.md                # Project documentation
+└── nasu_llm_context.txt     # Bundled context (manual, source, and examples) for generative AI
 ```
 
 `requirements.txt` documents that NASU has no required third-party runtime dependencies. Optional dependencies are defined in `pyproject.toml`; see [SETUP.md](SETUP.md) for installation instructions. `.gitignore` keeps generated simulator output, Python caches, virtual environments, build artifacts, and local settings such as `.env` out of version control.
@@ -89,6 +89,8 @@ nasu-proj/
 ## Use of Generative AI
 
 Generative AI is used in the creation of this project's code and manuals. The author verifies and tests the generated code.
+
+You can also use generative AI to assist with circuit generation in NASU. By providing `nasu_llm_context.txt` to a generative AI tool beforehand, it can understand NASU's syntax, design rules, and example code. Once loaded, you can prompt the AI with the circuit you want to build, and it will generate the corresponding NASU code. Do not share confidential design information with external generative AI services. Simulate or otherwise verify any generated code as needed.
 
 ---
 
